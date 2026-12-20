@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 79159,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "24c41154265b9425d3dde76a26602dbd8eb0a68b588ca0fbb2c4d852f7630a82",
+      "sha256": "24c41154265b9425d3dde76a26602dbd8eb0a68b588ca0fbb2c4d852f7630a82"
+    },
+    "source": {
+      "bytes": 8366,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "efe0c47828466ce42b5cfb435335caec63bd35ab1560e312cc960076b5f05884",
+      "sha256": "efe0c47828466ce42b5cfb435335caec63bd35ab1560e312cc960076b5f05884"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "Extending Newton’s tricyclic theorem (17 November 2026, Theorem 1.1, doi:10.5281/zenodo.24326205), we prove Conjecture 6.1 of Wang, Newton and Wang (arXiv:2611.05057v2, §6, p. 15) by forcing every edge of a maximizer to meet one of two adjacent vertices. Among connected simple graphs of order n and cyclomatic number q ≥ 0, the balanced book uniquely maximizes the second Zagreb spectral radius when n ≥ 10,000 + 1000q. The same bound works for edge weights (dᵢdⱼ)^α for every real α ≥ 1. A quadratic weight shows why the broader condition of Shen and Shan does not suffice.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "806bbaa02ba8a926d25aee810c677646f47e5e3d",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Combinatorics/Graph/SecondZagreb/WangNewtonWang.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 79159,
+      "sha256": "24c41154265b9425d3dde76a26602dbd8eb0a68b588ca0fbb2c4d852f7630a82",
+      "url": "/api/v1/collected-papers/wang-newton-wang-2026-second-zagreb/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-19T22:32:01.238823117Z",
+    "record": "wang-newton-wang-2026-second-zagreb",
+    "repository_name": "10.5281-zenodo.25431478-extending-newton-s-tricyclic-theorem-to-prove-the-second-zagreb-spectral",
+    "source": {
+      "bytes": 8366,
+      "sha256": "efe0c47828466ce42b5cfb435335caec63bd35ab1560e312cc960076b5f05884",
+      "url": "/api/v1/collected-papers/wang-newton-wang-2026-second-zagreb/files/source?version=2"
+    },
+    "title": "Extending Newton's tricyclic theorem to prove the second Zagreb spectral radius conjecture of Wang, Newton and Wang",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-19T22:32:01.238823117Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "wang-newton-wang-2026-second-zagreb"
+  }
+}

@@ -1,0 +1,338 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Extending Newton's tricyclic theorem to prove the second Zagreb spectral radius conjecture of Wang, Newton and Wang},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Second Zagreb spectral radius; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Extending Newton's tricyclic theorem to prove the second Zagreb spectral radius conjecture of Wang, Newton and Wang}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small and ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Extending Newton's tricyclic theorem (17 November 2026, \cite[Theorem~1.1]{tri}),
+we prove Conjecture~6.1 of Wang, Newton and Wang (arXiv:2611.05057v2, \S6, p.~15)
+by forcing every edge of a maximizer to meet one of two adjacent vertices.
+Among connected simple graphs of order $n$ and cyclomatic number $q\ge0$,
+the balanced book uniquely maximizes the second Zagreb spectral radius
+when $n\ge10\,000+1000q$. The same bound works for edge weights
+$(d_i d_j)^\alpha$ for every real $\alpha\ge1$.
+A quadratic weight shows why the broader condition of Shen and Shan
+does not suffice.
+\end{abstract}
+
+\section{The extremal graph}
+
+For a finite simple connected graph $G$ of order $n$, put
+$q=|E(G)|-n+1$ and write $d_i$ for the degree of vertex $i$.
+Let $Z_\alpha(G)$ have entry $(d_i d_j)^\alpha$ on edges and zero elsewhere,
+and write $\rho_\alpha(G)$ for its spectral radius. For $\alpha=1$
+this is the second Zagreb spectral radius. Wang and Wang \cite[Conjecture~6.1]{ww}, joined by Newton in \cite{wnw}, conjectured that for each fixed $q\ge3$
+a balanced book eventually gives the unique maximum. We prove this
+with a bound linear in $q$ that also answers the large-order part of
+their question on powers at the end of \cite[\S6]{wnw}.
+
+Start with an edge $uv$ and join each of $q$ independent vertices to
+both ends. To obtain $H_{n,q}$, attach $\lceil(n-q-2)/2\rceil$ leaves
+to $u$ and $\lfloor(n-q-2)/2\rfloor$ to $v$.
+This connected graph has $n$ vertices and $n+q-1$ edges.
+
+\begin{theorem}\label{thm:main}
+Let $q\ge0$ and $n\ge10\,000+1000q$ be integers and $\alpha\ge1$ real.
+Every finite simple connected graph $G$ of order $n$ and cyclomatic
+number $q$ satisfies
+\[
+ \rho_\alpha(G)\le \rho_\alpha(H_{n,q}),
+\]
+with equality if and only if $G\cong H_{n,q}$.
+\end{theorem}
+
+At $\alpha=1$, Newton \cite[Theorem~1.1]{uni} settled the unicyclic
+conjecture of Jiang et al.\ \cite[Conjecture~1]{j} for $n\ge5$.
+Wang and Wang \cite[Theorem~1.1]{ww} and the revised paper
+\cite[Theorem~1.1]{wnw} give sharp results for $q=0,1,2$.
+Newton \cite[Theorem~1.1]{tri} proved the case $q=3$ for $n\ge10^{40}$.
+We follow his strategy of concentrating excess degree, excluding edges
+outside the pair and balancing the leaves. A bound on the sum of the
+Perron coordinates replaces the stability argument of \cite[Lemmas~2.1--3.1]{tri}.
+It gives a linear error in the eigenvector equations. Keeping the leaf
+weights in the subsequent comparison makes the bound uniform in $\alpha$.
+
+\section{Locating the two vertices}
+
+Put $s=n+q$, $P=\lfloor s^2/4\rfloor$ and $\beta=\alpha-1$.
+If $ij$ is an edge and $k$ edges miss both ends, counting the edges
+incident with $i$ or $j$ gives
+\begin{equation}\label{eq:count}
+ d_i+d_j=s-k,\qquad d_i d_j\le P .
+\end{equation}
+The spine of $H_{n,q}$ attains $P$. Normalize the matrix by setting
+$M(G)=P^{-\beta} Z_\alpha(G)$, with radius $L(G)$.
+Then $0\le M(G)\le Z_1(G)$ entrywise, and the normalized spine weight
+is $P$. We use that a symmetric nonnegative matrix has spectral radius
+equal to its largest eigenvalue, since replacing a vector by its
+coordinatewise absolute value dominates the absolute quadratic form.
+In particular increasing an entry and its symmetric partner cannot decrease the radius.
+
+Take any $G$ with $L=L(G)\ge L(H_{n,q})$. Testing on the two spine
+vertices gives $L\ge P$. Write $a_i=d_i-1\ge0$ and
+$T=\sum_i a_i=n+2q-2$. Let $B$ have entries $a_i a_j$ on edges and
+zero elsewhere. Take a nonnegative eigenvector $z$ of $M(G)$ for $L$,
+normalized by $\max_i z_i=1$. Since $\sum_{j\sim i}d_j\le T-a_i+d_i=T+1$,
+\[
+ Pz_i\le d_i(T+1),\qquad
+ \sum_i z_i\le 2(s-1)(T+1)/P<9 .
+\]
+Here $q/n\le0.001$ and $n\ge10\,000$.
+The residual $Z_1-B$ has entries $d_i+a_j$ on edges. Hence
+\[
+ Lz_i\le (Bz)_i+9d_i+T\le (Bz)_i+11n .
+\]
+Every row sum of $B$ is at most $a_i(T-a_i)\le R=\max\{P,T^2/4\}$.
+Choose $u$ with $z_u=1$ and a neighbour $v$ maximizing $z_v$.
+Then $P-11n\le (Bz)_u\le Rz_v$, so for both $i=u,v$,
+\[
+ a_i(T-a_i)\ge P(P-11n)/R-11n\ge 2P-R-22n .
+\]
+The second inequality follows from $(R-P+11n)(R-P)\ge0$ since $R\ge P$.
+Consequently
+\[
+ (d_i-n/2-q)^2=(a_i-T/2)^2
+ \le 2\max(R-P,0)+22n < (0.049n)^2 .
+\]
+Indeed $R-P\le nq/2+3q^2/4+1\le0.501nq+1$,
+and $1.002q+22\le0.0022(1000q+10\,000)\le0.0022n$.
+Thus $x=d_u$ and $y=d_v$ lie in $[0.45n,0.55n]$.
+For this edge \eqref{eq:count} gives $k\le0.101n$.
+
+\section{Every edge meets the pair}
+
+Suppose $k\ge1$. Write $M(G)$ in blocks for $\{u,v\}$ and its complement $U$,
+with diagonal blocks $A,C$ and upper right block $W$. Put $D=0.55n$.
+For $i\in U$ we have $d_i\le k+2$ and
+$\sum_{i\in U}(d_i-1)=q+k$ by the degree sum.
+An outside vertex has at most $k$ neighbours in $U$, so their degrees
+sum to at most $q+2k$. Thus in Euclidean operator norm
+\[
+ \|C\|\le (k+2)(q+2k)<0.021n^2 .
+\]
+Since $L\ge P\ge n^2/4-1$, an eigenvector for $L$ has nonzero restriction
+to the first block. Eliminating the outside coordinates shows that $L$
+is an eigenvalue of $A+W(LI-C)^{-1}W^{\mathsf T}$. The spine weight is at
+most $xy$, so
+\begin{equation}\label{eq:upper}
+ L\le xy+\frac{\|WW^{\mathsf T}\|}{L-\|C\|}.
+\end{equation}
+
+Write $h=(2.3/n)^{2\beta}$. A leaf contributes at most $D^2 h$ to a
+diagonal entry of $WW^{\mathsf T}$ since $D/P\le2.3/n$. There are at
+most $D$ such leaves at either end. For each remaining $i\in U$ the
+contribution to any entry is at most $D^2 d_i^2$, and
+$d_i^2/(d_i-1)=d_i+1+1/(d_i-1)\le k+4$. Bounding both entries in a row gives
+\[
+ \|WW^{\mathsf T}\|\le D^2\bigl(Dh+2(k+4)(q+k)\bigr).
+\]
+Now $D^2/(L-\|C\|)<1.33$ and $P-xy\ge k(2s-k)/4-1>0.474kn$.
+Since $(k+4)(q+k)/(kn)\le5q/n+(k+4)/n$, this ratio is below
+$0.1065$ in general and below $0.006$ if $k\le3$. Thus \eqref{eq:upper} gives
+\begin{equation}\label{eq:cost}
+ L<P+0.74nh-
+ \begin{cases}0.19kn & k\ge4,\\0.45kn & 1\le k\le3.\end{cases}
+\end{equation}
+Since $h\le1$, this contradicts $L\ge P$ for $k\ge4$.
+For $2\beta\ge1$, $h\le2.3/n$ also excludes $1\le k\le3$.
+
+For $0\le2\beta<1$, compare the leaves on the balanced book as well.
+Its spine degrees are $\lceil s/2\rceil,\lfloor s/2\rfloor$,
+both at least $0.499n$, and $P\le0.251n^2$.
+Thus each of the $m=n-q-2$ leaf edges has normalized weight at least
+$b=0.499n(1.9/n)^\beta$. Give both ends of the spine coordinate $1$,
+each leaf $b/P$ and each common neighbour zero. The Rayleigh quotient gives
+\[
+ L(H_{n,q})\ge\frac{2P+2mb^2/P}{2+mb^2/P^2}
+ =P+\frac{mb^2/P}{2+mb^2/P^2}
+ >P+0.45n(1.9/n)^{2\beta}.
+\]
+Indeed $m\ge0.99n$ and $mb^2/P^2<5/n$.
+Since $(1.9/n)^{2\beta}\ge(19/23)h$ and $h\le1$, this contradicts
+\eqref{eq:cost} since $0.74-0.45(19/23)<0.45$. Hence $k=0$.
+
+\section{Balancing the leaves}
+
+Since $G$ is connected and $k=0$, each outside vertex is adjacent to one or both
+ends of $uv$. Exactly $q$ are adjacent to both, by counting edges. Interchange
+the ends so that $x\ge y$, and write $p=xy$. The numbers of leaves are
+$x-q-1$ and $y-q-1$. We show that $p=P$.
+
+Return to the original weights and fix
+$\lambda=\rho_\alpha(G)\ge\rho_\alpha(H_{n,q})\ge P^\alpha$.
+Put $a=2\alpha$, $Q=2^a q$, $c=Q-q-1$ and $f(t)=t^a(t+c)$.
+Eliminating $U$ from $\lambda I-Z_\alpha$ and multiplying the resulting
+two by two matrix by $\lambda$ gives
+\[
+ \begin{pmatrix}
+ \lambda^2-f(x)&-p^\alpha(\lambda+Q)\\
+ -p^\alpha(\lambda+Q)&\lambda^2-f(y)
+ \end{pmatrix}.
+\]
+Indeed each common neighbour contributes $(2x)^a$ and $(2y)^a$
+to the diagonal subtractions and $2^a p^\alpha$ to the off-diagonal
+subtraction. Each leaf at the first end contributes $x^a$ to the first
+subtraction, and likewise at the second end. The determinant is
+\[
+ F(p)=\lambda^4-\lambda^2(f(x)+f(y))
+       +p^a\bigl[p+cs+c^2-(\lambda+Q)^2\bigr].
+\]
+This extends \cite[(3.2), p.~7]{wnw}. We have $F(xy)=0$ and
+$F(P)\ge0$, since the original shifts for $G$ and $H_{n,q}$ are
+positive semidefinite, the first singular, and the eliminated block is
+$\lambda I>0$ in each case.
+
+Write $p_0=xy$ for the original product. Vary $p$ from $p_0$ to $P$, taking $x\ge y$ to be the real roots of
+$t^2-st+p=0$. They stay in $[0.45n,0.55n]$. For $p<P$,
+\[
+ -\frac{d}{dp}(f(x)+f(y))=\frac{f'(x)-f'(y)}{x-y}
+ \le a(a+1)x^{a-1}+a(a-1)Qx^{a-2}
+\]
+by the mean value theorem and $c\le Q$. Dividing this upper bound
+by $ap^{a-1}$ gives
+\[
+ \frac{a+1}{y^{a-1}}+\frac{(a-1)2^a q}{x y^{a-1}}
+ \le \frac{3}{y}+\frac{4q}{xy}<0.01 ,
+\]
+since the logarithmic derivatives of the $a$-dependent factors are
+$1/(a+1)-\log y$ and $1/(a-1)-\log(y/2)$, both negative for $y\ge10$.
+Also $-1\le c\le Q$, so $c^2\le Q^2+1$. Since
+$\lambda^2\ge P^a$ and $(2/P)^a\le(2/P)^2$, we obtain
+\[
+ \frac{2p+1+Qs}{\lambda^2}
+ \le\frac{2P+1}{P^2}+qs(2/P)^2<0.01 .
+\]
+Hence $F'(p)/(ap^{a-1})\le0.01\lambda^2+p/a+p+Qs+1-\lambda^2<0$.
+By continuity at the endpoint, $p_0<P$ would give $F(P)<0$.
+Thus $p_0=P$. The integer roots are the rounded halves of $s$,
+so $G\cong H_{n,q}$. Conversely an isomorphism permutes rows and
+columns simultaneously and preserves the radius. This proves
+Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Consequences}
+
+\begin{corollary}\label{asym}
+For $s=n+q$, $P=\lfloor s^2/4\rfloor$ and $b=s/2+7q-1$, the maximum
+in Theorem~1 at $\alpha=1$ is
+\[
+ P+b-b^2/P+O(1/s)
+\]
+uniformly in the stated range. For fixed $q$ this is
+$P+s/2+7q-2+O_q(1/s)$, extending \cite[Theorem~1.2]{wnw}.
+\end{corollary}
+\begin{proof}
+For the balanced book, put $\lambda=\rho_1(H_{n,q})$ and
+$x,y=s/2\pm\delta$ with $\delta=0$ or $1/2$. The two by two matrix
+in Section~4 is positive semidefinite and singular. Taking the larger
+eigenvalue of the matrix subtracted from $\lambda^2 I$ gives
+\[
+ \lambda^2=\frac{f(x)+f(y)}2+
+ \sqrt{P^2(\lambda+4q)^2+\tfrac14(f(x)-f(y))^2}.
+\]
+Here $f(t)=t^2(t+3q-1)$. Expanding at $s/2$ gives mean
+$P(s/2+3q-1)+O(s)$ and difference $O(s^2)$, since $q\le s$.
+The square root differs from $P(\lambda+4q)$ by $O(1)$ by
+rationalization, as $\lambda\ge P$. Thus $w=\lambda-P\ge0$ satisfies
+$w+w^2/P=b+O(1/s)$. Successive substitution gives $w=O(s)$,
+$w=b+O(1)$ and the formula. For fixed $q$, $b^2/P=1+O_q(1/s)$.
+\end{proof}
+
+Shen and Shan \cite[Definition~6.6, p.~9]{ss} require a positive symmetric
+weight on positive arguments, increasing and convex in each argument,
+which strictly decreases as $|x-y|$ increases at fixed sum (property
+$P^{**}$). Their Conjecture~6.7 \cite[pp.~9--10]{ss} begins
+\lq\lq Assume that $f(x,y)$ has the property $P^{**}$. For sufficiently
+large $n$, the extremal graph with the largest $\rho_f$\rq\rq{}
+and lists precisely $H_{n,0},H_{n,1},H_{n,2}$ for trees, unicyclic
+and bicyclic graphs, respectively. Here $\rho_f$ uses edge weight
+$f(d_i,d_j)$.
+
+\begin{corollary}
+All three conclusions hold for $f(x,y)=(xy)^\alpha$, $\alpha\ge1$.
+All three fail for the single weight $g(x,y)=(x+y)^2+xy$.
+\end{corollary}
+\begin{proof}
+Both weights are increasing and separately convex. At fixed sum,
+$4xy=(x+y)^2-(x-y)^2$ gives the required strict decrease.
+The power cases follow from Theorem~1 with $q=0,1,2$.
+In fact, fix any $q\ge0$ and add $q$ disjoint edges among the leaves
+of a star of order $n\ge2q+1$. Each star edge has weight at least
+$n^2$, giving radius at least $n^2\sqrt{n-1}$ by comparison with
+a constant-weight star. In $H_{n,q}$ the leaf edges form two disjoint
+stars with at most $n/2$ leaves each and edge weights $n^2/4+O_q(n)$.
+A star with $r$ leaves and constant weight $c$ has radius $c\sqrt r$
+by its two eigenvector equations. The remaining $2q+1$ edges contribute
+operator norm $O_q(n^2)$ by the row sum bound. Thus
+$\rho_g(H_{n,q})/n^{5/2}\to1/(4\sqrt2)$, proving the strict loss.
+\end{proof}
+
+The least sufficient orders for $q\ge3$ and the classification of
+maximizers for general $P^{**}$ weights remain separate questions.
+
+\paragraph{Verification.}
+The Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Combinatorics/Graph/SecondZagreb/WangNewtonWang.lean}{\texttt{balancedHubGraph\_unique\_maximizer}}
+for $\alpha=1$, $q\ge3$ and $n\ge10^{14}(q+1)^2$ proves feasibility, the spectral inequality and equality exactly up to
+isomorphism for graphs labelled by $\{0,\ldots,n-1\}$.
+The \href{https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Combinatorics/Graph/SecondZagreb/BookModel.lean}{graph and matrix definitions}
+use the product of the endpoint degrees. The linear bound, the power extension and both corollaries have written proofs.
+The accompanying integer calculation checks the determinant identity in
+Section~4 on a finite set of books.
+
+\begin{thebibliography}{9}
+\bibitem{j} A. Jiang, X. Zuo, G. Wang and A. Jahanbani,
+\emph{A degree-based spectral radius conjecture refuted: The second Zagreb matrix of unicyclic graphs},
+\href{https://doi.org/10.46793/match.97-2.18126}{MATCH Commun. Math. Comput. Chem. 97 (2027), 733--736}.
+
+\bibitem{uni} T. Newton, \emph{The second Zagreb spectral radius of unicyclic graphs},
+\href{https://doi.org/10.5281/zenodo.23675807}{Zenodo, 26 October 2026}.
+
+\bibitem{tri} T. Newton, \emph{The second Zagreb spectral radius of tricyclic graphs: Eventual global extremality},
+\href{https://doi.org/10.5281/zenodo.24326205}{Zenodo, 17 November 2026}.
+
+\bibitem{ss} C. Shen and H. Shan,
+\emph{Extremal spectral radius of degree-based weighted adjacency
+matrices of graphs with given order and size},
+\href{https://doi.org/10.1016/j.dam.2024.10.025}{Discrete Appl. Math.
+361 (2025), 315--323}. Numbering follows
+\href{https://arxiv.org/pdf/2403.13525v1}{arXiv:2403.13525v1}.
+
+\bibitem{ww} J. Wang and G. Wang,
+\emph{The maximum second Zagreb spectral radius of trees, unicyclic
+graphs and bicyclic graphs},
+\href{https://arxiv.org/pdf/2611.05057v1}{arXiv:2611.05057v1}
+(3 November 2026).
+
+\bibitem{wnw} J. Wang, T. Newton and G. Wang,
+\emph{The maximum second Zagreb spectral radius of trees, unicyclic
+graphs and bicyclic graphs},
+\href{https://arxiv.org/pdf/2611.05057v2}{arXiv:2611.05057v2}
+(20 November 2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

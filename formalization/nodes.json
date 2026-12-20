@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:wang-newton-wang-2026-second-zagreb:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "806bbaa02ba8a926d25aee810c677646f47e5e3d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Combinatorics/Graph/SecondZagreb/WangNewtonWang.lean"
+      },
+      "lineage": "collected:wang-newton-wang-2026-second-zagreb:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "wang-newton-wang-2026-second-zagreb",
+      "scope": "in_scope",
+      "statement": "Let $q\\ge0$ and $n\\ge10\\,000+1000q$ be integers and $\\alpha\\ge1$ real.\nEvery finite simple connected graph $G$ of order $n$ and cyclomatic\nnumber $q$ satisfies\n\\[\n \\rho_\\alpha(G)\\le \\rho_\\alpha(H_{n,q}),\n\\]\nwith equality if and only if $G\\cong H_{n,q}$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Extending Newton's tricyclic theorem to prove the second Zagreb spectral radius conjecture of Wang, Newton and Wang",
+      "toolchain": null,
+      "version": 2,
+      "work": "wang-newton-wang-2026-second-zagreb"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:wang-newton-wang-2026-second-zagreb:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "806bbaa02ba8a926d25aee810c677646f47e5e3d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Combinatorics/Graph/SecondZagreb/WangNewtonWang.lean"
+      },
+      "lineage": "collected:wang-newton-wang-2026-second-zagreb:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "wang-newton-wang-2026-second-zagreb",
+      "scope": "in_scope",
+      "statement": "For $s=n+q$, $P=\\lfloor s^2/4\\rfloor$ and $b=s/2+7q-1$, the maximum\nin Theorem~1 at $\\alpha=1$ is\n\\[\n P+b-b^2/P+O(1/s)\n\\]\nuniformly in the stated range. For fixed $q$ this is\n$P+s/2+7q-2+O_q(1/s)$, extending \\cite[Theorem~1.2]{wnw}.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Extending Newton's tricyclic theorem to prove the second Zagreb spectral radius conjecture of Wang, Newton and Wang",
+      "toolchain": null,
+      "version": 2,
+      "work": "wang-newton-wang-2026-second-zagreb"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:wang-newton-wang-2026-second-zagreb:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "806bbaa02ba8a926d25aee810c677646f47e5e3d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Combinatorics/Graph/SecondZagreb/WangNewtonWang.lean"
+      },
+      "lineage": "collected:wang-newton-wang-2026-second-zagreb:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "wang-newton-wang-2026-second-zagreb",
+      "scope": "in_scope",
+      "statement": "All three conclusions hold for $f(x,y)=(xy)^\\alpha$, $\\alpha\\ge1$.\nAll three fail for the single weight $g(x,y)=(x+y)^2+xy$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Extending Newton's tricyclic theorem to prove the second Zagreb spectral radius conjecture of Wang, Newton and Wang",
+      "toolchain": null,
+      "version": 2,
+      "work": "wang-newton-wang-2026-second-zagreb"
+    }
+  ]
+}
